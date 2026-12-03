@@ -1,0 +1,7 @@
+#!/bin/sh
+# Ghidra headless from ~/tools/ghidra_<v>_PUBLIC. Ghidra 12.x needs JDK 25+.
+# stdin is closed so a failing .bat never waits on "press a key".
+J=$(ls -d "/c/Program Files"/*/jdk-2[5-9]* "/c/Program Files"/*/jdk-[3-9]* 2>/dev/null | sort -V | tail -1)
+[ -n "$J" ] && export JAVA_HOME="$(cygpath -w "$J")"
+G=$(ls -d "$HOME"/tools/ghidra_*_PUBLIC | sort -V | tail -1)
+exec "$G/support/analyzeHeadless.bat" "$@" < /dev/null

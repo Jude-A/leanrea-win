@@ -1,0 +1,3 @@
+#!/bin/sh
+# jadx CLI from ~/tools/jadx (release zip jadx-<v>.zip); needs java on PATH.
+exec java -Xmx4g -cp "$(cygpath -w "$(ls "$HOME"/tools/jadx/lib/jadx-*-all.jar | sort -V | tail -1)")" jadx.cli.JadxCLI "$@"

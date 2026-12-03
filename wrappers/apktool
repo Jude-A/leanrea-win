@@ -1,0 +1,3 @@
+#!/bin/sh
+# apktool from ~/tools/apktool/apktool.jar; needs java on PATH.
+exec java -jar "$(cygpath -w "$HOME/tools/apktool/apktool.jar")" "$@"

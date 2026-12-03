@@ -1,0 +1,3 @@
+#!/bin/sh
+# ilspycmd >= 9 installs a .cmd shim that Git Bash cannot find: call the real exe.
+exec "$(ls "$HOME"/.dotnet/tools/.store/ilspycmd/*/ilspycmd.win-x64/*/tools/any/win-x64/ilspycmd.exe | sort -V | tail -1)" "$@"

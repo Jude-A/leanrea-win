@@ -1,0 +1,4 @@
+#!/bin/sh
+# radare2 from ~/tools/radare2-<v>-w64. TERM=dumb stops r2 writing a terminal-size escape query into piped output.
+R=$(ls -d "$HOME"/tools/radare2-*-w64 | sort -V | tail -1)
+TERM=dumb exec "$R/bin/radare2.exe" "$@"

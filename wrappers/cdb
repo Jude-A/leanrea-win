@@ -1,0 +1,4 @@
+#!/bin/sh
+# cdb ships inside the WinDbg MSIX (winget Microsoft.WinDbg); WindowsApps is not listable, so resolve it through Appx.
+L=$(powershell -NoProfile -c '(Get-AppxPackage Microsoft.WinDbg | Sort-Object Version | Select-Object -Last 1).InstallLocation' | tr -d '\r')
+exec "$(cygpath -u "$L")/amd64/cdb.exe" "$@"

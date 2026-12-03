@@ -1,0 +1,4 @@
+#!/bin/sh
+# WABT from ~/tools/wabt-<v> (release wabt-<v>-windows-x64.tar.gz).
+W=$(ls -d "$HOME"/tools/wabt-* | sort -V | tail -1)
+exec "$W/bin/wasm-objdump.exe" "$@"
